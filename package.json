@@ -1,0 +1,11 @@
+{
+  "name": "aevum-batchproof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test service.test.mjs",
+    "start": "node server.mjs"
+  }
+}
