@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BatchProof · Aevum payout audit</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body><header><strong><span aria-hidden="true">▥</span> BatchProof</strong><span class="network">QDay Aevum · Testnet</span></header>
+<main><section class="intro"><p class="eyebrow">DELTA OPERATIONS / AGENT TOOLS</p><h1>Check a payout batch.</h1><p>Find repeated recipients and verify the total before sending a batch. Pay once per report with test tUSD8.</p></section>
+<div class="grid"><section class="card"><div class="row"><h2>Payout file</h2><button id="sample" class="text" type="button">Load sample</button></div>
+<label for="csv">CSV · address,amount</label><textarea id="csv" rows="9" spellcheck="false" placeholder="address,amount"></textarea>
+<p class="hint">Use test addresses only. The server reads the file to calculate the report. Only a salted fingerprint goes onchain.</p>
+<button class="primary" id="quote">Get quote</button></section>
+<section class="card"><h2>Payment receipt</h2><dl><dt>Report price</dt><dd>0.01 tUSD8</dd><dt>Settlement</dt><dd>Aevum testnet</dd><dt>Confirmations</dt><dd>2</dd></dl>
+<div id="quoted" hidden><label for="fingerprint">Report fingerprint</label><output id="fingerprint"></output><button class="primary" id="pay">Pay with test wallet</button><details><summary>Use another wallet or API client</summary><p class="hint">Send the exact testnet transaction below, including its data field.</p><pre id="tx"></pre></details>
+<label for="hash">Settlement transaction hash</label><input id="hash" placeholder="0x…" spellcheck="false"><button id="verify">Retrieve report</button></div>
+<p id="status" role="status">Waiting for a payout file.</p><a id="explore" hidden target="_blank" rel="noopener">View transaction ↗</a></section></div>
+<section id="result" class="card" hidden><div class="row"><h2>Paid audit report</h2><button id="download">Download JSON</button></div><p id="summary"></p><pre id="details"></pre></section>
+<details class="example"><summary>See the sample result before paying</summary><p>The three-row sample totals 18.250000 tUSD8. Rows 2 and 4 repeat the same recipient for a combined 15.000000 tUSD8. This example is free.</p></details>
+</main><footer>A product of Delta Operations / Operation Delta</footer></body></html>
